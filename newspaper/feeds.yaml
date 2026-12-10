@@ -1,0 +1,98 @@
+# Sources for the morning paper. No secrets in here.
+#
+# One entry per feed:
+#   id       short name, used in logs and candidate ids
+#   name     printed under every story
+#   section  one of the sections in profile.seed.md (Tagesbrief is picked from all)
+#   lang     de / en (summaries stay in this language)
+#   url      the feed. If it fails or is empty, inkpress looks on `site` for a feed link
+#            (RSS auto-discovery) and remembers what it found in data/feeds-discovered.json
+#   site     homepage, for auto-discovery and as fallback
+#   weight   1 (rarely) … 3 (always look here first)
+#   paywall  true = only headline + teaser are used, never the full text
+#   pinned   true = you chose this source yourself; Claude may not drop it
+#   max_mb   raise the download limit for big feeds (e.g. podcasts with a long back catalogue)
+#
+# Check them all with `uv run inkpress feeds check`.
+
+# Links containing one of these are skipped everywhere: videos, livestreams, tickers
+# have no text to summarise.
+skip_url_patterns: ["/video/", "/multimedia/", "/livestream", "/liveblog", "/newsticker/"]
+
+sources:
+  # --- Politik / Tagesbrief ---
+  - {id: tagesschau, name: tagesschau, section: Politik, lang: de, weight: 3, pinned: true,
+     url: "https://www.tagesschau.de/index~rss2.xml", site: "https://www.tagesschau.de/"}
+  - {id: dlf, name: Deutschlandfunk, section: Politik, lang: de, weight: 2,
+     url: "https://www.deutschlandfunk.de/nachrichten-100.rss", site: "https://www.deutschlandfunk.de/"}
+  - {id: faz, name: FAZ, section: Politik, lang: de, weight: 2,
+     url: "https://www.faz.net/rss/aktuell/", site: "https://www.faz.net/"}
+  - {id: spiegel, name: Spiegel, section: Politik, lang: de, weight: 1,
+     url: "https://www.spiegel.de/schlagzeilen/index.rss", site: "https://www.spiegel.de/"}
+
+  # --- Wirtschaft & Finanzen ---
+  - {id: handelsblatt, name: Handelsblatt, section: "Wirtschaft & Finanzen", lang: de, weight: 2, paywall: true,
+     url: "https://www.handelsblatt.com/contentexport/feed/schlagzeilen", site: "https://www.handelsblatt.com/"}
+  - {id: faz-wirtschaft, name: FAZ Wirtschaft, section: "Wirtschaft & Finanzen", lang: de, weight: 2,
+     url: "https://www.faz.net/rss/aktuell/wirtschaft/", site: "https://www.faz.net/aktuell/wirtschaft/"}
+  - {id: manager-magazin, name: manager magazin, section: "Wirtschaft & Finanzen", lang: de, weight: 1,
+     url: "https://www.manager-magazin.de/news/index.rss", site: "https://www.manager-magazin.de/"}
+
+  # --- Tech ---
+  - {id: heise, name: heise, section: Tech, lang: de, weight: 3,
+     url: "https://www.heise.de/rss/heise-atom.xml", site: "https://www.heise.de/"}
+  - {id: t3n, name: t3n, section: Tech, lang: de, weight: 1,
+     url: "https://t3n.de/rss.xml", site: "https://t3n.de/"}
+  - {id: verge, name: The Verge, section: Tech, lang: en, weight: 1,
+     url: "https://www.theverge.com/rss/index.xml", site: "https://www.theverge.com/"}
+  - {id: ars, name: Ars Technica, section: Tech, lang: en, weight: 1,
+     url: "https://feeds.arstechnica.com/arstechnica/index", site: "https://arstechnica.com/"}
+
+  # --- Wissen & Technik ---
+  - {id: ieee, name: IEEE Spectrum, section: "Wissen & Technik", lang: en, weight: 2,
+     url: "https://spectrum.ieee.org/feeds/feed.rss", site: "https://spectrum.ieee.org/"}
+  - {id: vdi, name: VDI nachrichten, section: "Wissen & Technik", lang: de, weight: 2,
+     url: "https://www.vdi-nachrichten.com/feed/", site: "https://www.vdi-nachrichten.com/"}
+  - {id: golem, name: Golem, section: "Wissen & Technik", lang: de, weight: 1,
+     url: "https://rss.golem.de/rss.php?feed=RSS2.0", site: "https://www.golem.de/"}
+
+  # --- Lokal ---
+  # Add your local paper here. Many German local papers have a feed at <site>/rssfeed.rdf;
+  # if you only know the homepage, leave url empty and inkpress tries auto-discovery.
+  # - {id: lokal, name: "Meine Lokalzeitung", section: Lokal, lang: de, weight: 3, pinned: true,
+  #    url: "", site: "https://www.example-lokalzeitung.de/"}
+
+  # --- Querbeet: outside the fixed sections, for discovery (topics can earn their own section) ---
+  - {id: sz-wissen, name: Süddeutsche Zeitung Wissen, section: Querbeet, lang: de, weight: 2,
+     url: "https://rss.sueddeutsche.de/rss/Wissen", site: "https://www.sueddeutsche.de/wissen"}
+  - {id: spiegel-wissenschaft, name: Spiegel Wissenschaft, section: Querbeet, lang: de, weight: 2,
+     url: "https://www.spiegel.de/wissenschaft/index.rss", site: "https://www.spiegel.de/wissenschaft/"}
+  - {id: dlf-kultur, name: Deutschlandfunk Kultur, section: Querbeet, lang: de, weight: 1,
+     url: "https://www.deutschlandfunkkultur.de/kulturnachrichten-100.rss", site: "https://www.deutschlandfunkkultur.de/"}
+  - {id: sz-kultur, name: Süddeutsche Zeitung Kultur, section: Querbeet, lang: de, weight: 1,
+     url: "https://rss.sueddeutsche.de/rss/Kultur", site: "https://www.sueddeutsche.de/kultur"}
+  - {id: spiegel-sport, name: Spiegel Sport, section: Querbeet, lang: de, weight: 1,
+     url: "https://www.spiegel.de/sport/index.rss", site: "https://www.spiegel.de/sport/"}
+  - {id: spiegel-reise, name: Spiegel Reise, section: Querbeet, lang: de, weight: 1,
+     url: "https://www.spiegel.de/reise/index.rss", site: "https://www.spiegel.de/reise/"}
+  - {id: spiegel-gesundheit, name: Spiegel Gesundheit, section: Querbeet, lang: de, weight: 1,
+     url: "https://www.spiegel.de/gesundheit/index.rss", site: "https://www.spiegel.de/gesundheit/"}
+  - {id: quanta, name: Quanta Magazine, section: Querbeet, lang: en, weight: 2,
+     url: "https://www.quantamagazine.org/feed/", site: "https://www.quantamagazine.org/"}
+
+# Eilmeldungen: tagesschau API, items with breakingNews = true. Plain code, no AI.
+breaking:
+  url: "https://www.tagesschau.de/api2u/news/"
+  name: tagesschau
+
+# Märkte: daily closes of UCITS ETFs as proxies for the indices (index data itself is licensed).
+# Provider "yahoo" = Yahoo Finance chart endpoint: free but unofficial, may change.
+# Pick any Yahoo symbol you like (e.g. from finance.yahoo.com); four fit the front page.
+markets:
+  provider: yahoo
+  range: 3mo   # fetched; the chart shows the trailing 4 weeks
+  items:
+    - {name: DAX, symbol: EXS1.DE, unit: "iShares Core DAX, EUR"}
+    - {name: STOXX Europe 600, symbol: EXSA.DE, unit: "iShares STOXX Europe 600, EUR"}
+    - {name: S&P 500, symbol: SXR8.DE, unit: "iShares Core S&P 500, EUR"}
+    - {name: Gold, symbol: 4GLD.DE, unit: "Xetra-Gold, EUR je Gramm"}

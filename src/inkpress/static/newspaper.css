@@ -1,0 +1,159 @@
+/* inkpress: classic newspaper look on a fixed 1404 x 1872 px page.
+   Only black, white and the greys of a 16-step scale, because the e-ink panel
+   can show exactly 16 grey levels. No animations (e-paper can't show them). */
+
+@font-face { font-family: "Fraktur"; src: url("fonts/UnifrakturMaguntia-Book.ttf"); }
+@font-face { font-family: "Caslon"; src: url("fonts/LibreCaslonText.ttf"); font-weight: 400 700; }
+@font-face { font-family: "Caslon"; src: url("fonts/LibreCaslonText-Italic.ttf"); font-style: italic; font-weight: 400 700; }
+@font-face { font-family: "Headline"; src: url("fonts/OldStandard-Bold.ttf"); font-weight: 700; }
+
+:root {
+  /* 16-level grey scale: 0 = black, 15 = white (step 17 in 0-255) */
+  --g0: #000; --g3: #333; --g5: #555; --g8: #888; --g11: #bbb; --g13: #ddd; --g15: #fff;
+  --ink: var(--g0);
+  --paper: var(--g15);
+  --rule: var(--g0);
+  --muted: var(--g5);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #222; overflow: hidden;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+
+#viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; flex: none; background: var(--paper); color: var(--ink);
+  transform-origin: center center; font-family: "Caslon", Georgia, serif;
+  font-size: 30px; line-height: 1.38; filter: grayscale(1);
+  /* Libre Caslon swaps in a historic long s (ſ) via ligatures; keep modern forms */
+  font-feature-settings: "calt" 0, "hist" 0, "dlig" 0, "salt" 0, "liga" 0; font-variant-numeric: lining-nums; }
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+
+/* ---- pages: one visible at a time, turned not scrolled ---- */
+.page { position: absolute; inset: 0; padding: 44px 60px 0; display: none; flex-direction: column; overflow: hidden; }
+.page.current { display: flex; }
+
+/* ---- masthead ---- */
+.masthead { text-align: center; }
+.ears { display: flex; justify-content: space-between; align-items: center; font-size: 20px; line-height: 1.25; }
+.ear { width: 260px; border: 2px solid var(--rule); padding: 8px 10px; text-align: center; font-style: italic; }
+.sample { font-size: 18px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.masthead .title { font-family: "Fraktur", serif; font-size: 112px; line-height: 1.05; margin: 10px 0 8px; white-space: nowrap; }
+.dateline { display: flex; justify-content: space-between; border-top: 2px solid var(--rule); border-bottom: 5px double var(--rule);
+  padding: 6px 2px; font-size: 21px; letter-spacing: .06em; text-transform: uppercase; }
+.masthead.small .title { font-size: 56px; margin: 0 0 4px; }
+.masthead.small .dateline { font-size: 18px; }
+.sample-inline { color: var(--muted); }
+
+/* ---- breaking news box ---- */
+.breaking { border: 3px solid var(--ink); margin: 18px 0 0; padding: 10px 16px; display: flex; gap: 18px; align-items: baseline; }
+.breaking .label { flex: none; background: var(--ink); color: var(--paper); padding: 2px 10px; font-family: "Headline"; font-size: 22px; text-transform: uppercase; letter-spacing: .08em; }
+.breaking p { margin: 0; font-size: 27px; line-height: 1.3; }
+.breaking .time { font-weight: 700; }
+.breaking.quiet { border-width: 1px; }
+.breaking.quiet .label { background: none; color: var(--ink); border: 1px solid var(--ink); }
+
+/* ---- front page grid ---- */
+.front-grid { flex: 1; display: grid; grid-template-columns: 1fr 380px; gap: 0; margin-top: 18px; min-height: 0; }
+.col-main { padding-right: 28px; border-right: 1px solid var(--rule); min-height: 0; overflow: hidden; }
+.col-side { padding-left: 28px; min-height: 0; overflow: hidden; }
+
+.kicker { font-size: 20px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+.lead h1 { font-family: "Headline", serif; font-size: 62px; line-height: 1.08; margin: 4px 0 10px; }
+.deck { font-style: italic; font-size: 1.05em; margin: 0 0 12px; }
+.lead .deck { font-size: 32px; }
+.body { margin: 0 0 10px; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.lead .body { font-size: 28px; column-count: 2; column-gap: 32px; column-rule: 1px solid var(--g11); }
+.dropcap::first-letter { font-family: "Headline"; float: left; font-size: 3.3em; line-height: .82; padding: 6px 8px 0 0; }
+.sources { font-size: 20px; color: var(--muted); letter-spacing: .02em; margin: 4px 0 0; }
+
+.box-title { font-family: "Headline"; font-size: 26px; text-transform: uppercase; letter-spacing: .1em;
+  border-top: 3px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 6px 0 4px; margin: 22px 0 10px; }
+.col-side .box-title:first-child, .red-col .box-title:first-child { margin-top: 0; }
+
+.brief ol { margin: 0; padding-left: 1.3em; }
+.brief li { margin: 0 0 8px; font-size: 28px; line-height: 1.3; }
+.brief .src { font-size: 19px; color: var(--muted); white-space: nowrap; }
+
+/* ---- markets ---- */
+.mkt { padding: 6px 0 8px; border-bottom: 1px solid var(--g11); }
+.mkt-head, .mkt-foot { display: flex; justify-content: space-between; }
+.mkt-name { font-family: "Headline"; font-size: 22px; }
+.mkt-last { font-size: 22px; font-variant-numeric: lining-nums proportional-nums; }
+.mkt-foot { font-size: 18px; color: var(--g3); font-variant-numeric: lining-nums proportional-nums; }
+.spark { display: block; width: 100%; height: 52px; margin: 2px 0; }
+.spark-line { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.spark-base { stroke: var(--g8); stroke-width: 1; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.note { font-size: 17px; color: var(--muted); font-style: italic; margin: 6px 0 0; }
+
+.idx { display: block; padding: 6px 0; border-bottom: 1px solid var(--g11); }
+.idx-sec { display: block; font-size: 17px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.idx-head { display: block; font-family: "Headline"; font-size: 21px; line-height: 1.2; }
+.cont { font-style: italic; white-space: nowrap; text-decoration: underline; }
+
+/* ---- section pages ---- */
+.section-title { font-family: "Headline"; font-size: 54px; text-transform: uppercase; letter-spacing: .06em;
+  text-align: center; margin: 16px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.columns { flex: 1; column-count: 2; column-gap: 40px; column-rule: 1px solid var(--rule); column-fill: auto; min-height: 0; overflow: hidden; }
+.story { break-inside: avoid; padding: 0 0 18px; margin: 0 0 22px; border-bottom: 3px double var(--g8); }
+.story h2 { font-family: "Headline"; font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
+.why { font-size: 26px; margin: 0 0 8px; }
+
+/* ---- article pages ---- */
+.article .back { font-size: 26px; margin: 14px 0 0; display: inline-block; padding: 6px 0; }
+.article article { max-width: 1040px; margin: 0 auto; flex: 1; font-size: 34px; line-height: 1.45; }
+.article h1 { font-family: "Headline"; font-size: 68px; line-height: 1.08; margin: 16px 0 14px; }
+.article .deck { font-size: 36px; }
+.article .why { font-size: 32px; border-left: 4px solid var(--ink); padding-left: 18px; margin: 20px 0; }
+.source-box { border: 1px solid var(--rule); padding: 14px 18px; margin: 22px 0; font-size: 26px; }
+.source-box .label, .note-box .label { font-family: "Headline"; text-transform: uppercase; letter-spacing: .1em; font-size: 22px; }
+.source-box p { margin: 6px 0; }
+.source-box a { text-decoration: underline; }
+.small { font-size: 20px; color: var(--muted); }
+.notes { font-size: 19px; font-style: italic; border-left: 3px solid var(--g8); padding-left: 10px; margin: 6px 0; }
+
+/* ---- feedback buttons ---- */
+.feedback { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.fb, .btn { background: var(--paper); border: 2px solid var(--ink); border-radius: 0; padding: 8px 14px; font-size: 21px; line-height: 1.1; cursor: pointer; }
+.article .fb { font-size: 26px; padding: 12px 18px; }
+.fb.on, .btn.primary { background: var(--ink); color: var(--paper); }
+.btn:disabled { border-color: var(--g11); color: var(--g8); }
+
+/* ---- Redaktion ---- */
+.red-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; min-height: 0; }
+.red-col { overflow-y: auto; min-height: 0; font-size: 24px; line-height: 1.35; padding-bottom: 20px; }
+.profile h1 { font-family: "Headline"; font-size: 32px; margin: 0 0 8px; }
+.profile h2 { font-family: "Headline"; font-size: 26px; margin: 18px 0 6px; }
+.profile p, .profile li { font-size: 22px; }
+.fest { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; border: 1px solid var(--g5); padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
+.change { border-bottom: 1px solid var(--g11); padding: 8px 0 12px; }
+.change-head { font-size: 19px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.change .old { text-decoration: line-through; color: var(--g5); }
+.change .reason { font-style: italic; font-size: 21px; margin: 4px 0 8px; }
+.fb-list { padding-left: 1.1em; margin: 0; }
+.fb-list li { font-size: 21px; margin-bottom: 4px; }
+.muted { color: var(--muted); }
+
+/* ---- footer with tabs ---- */
+.pagefoot { flex: none; height: 92px; margin-top: auto; border-top: 2px solid var(--rule); display: flex; align-items: center; justify-content: space-between; }
+.tabs { display: flex; gap: 0; height: 100%; }
+.tab { display: flex; align-items: center; padding: 0 30px; font-family: "Headline"; font-size: 26px; text-transform: uppercase; letter-spacing: .1em; border-right: 1px solid var(--g11); }
+.tab.active { background: var(--ink); color: var(--paper); }
+.tab.disabled { color: var(--g11); }
+.pageno { font-size: 22px; letter-spacing: .08em; padding-right: 8px; }
+
+/* ---- note dialog (outside the page) ---- */
+#note-dialog { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+#note-dialog[hidden] { display: none; }
+.note-box { background: #fff; padding: 20px; width: min(520px, 90vw); font-family: "Caslon", Georgia, serif; border: 2px solid #000; }
+.note-box textarea { width: 100%; font: 17px "Caslon", Georgia, serif; margin: 10px 0; border: 1px solid #000; padding: 8px; }
+.note-box .btn { font-size: 16px; }
+.note-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+.costs { width: 100%; border-collapse: collapse; font-size: 0.85em; margin: 0.3em 0; }
+.costs th, .costs td { text-align: right; padding: 0.15em 0.3em; border-bottom: 1px solid #ccc; }
+.costs th:first-child, .costs td:first-child { text-align: left; }
+.costs tr.sum td { font-weight: bold; border-bottom: none; }
+
+.topic { font-variant: small-caps; letter-spacing: 0.05em; font-size: 0.85em; border-bottom: 1px solid #000; display: inline-block; margin-bottom: 0.2em; }

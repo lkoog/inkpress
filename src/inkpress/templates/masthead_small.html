@@ -1,0 +1,4 @@
+<header class="masthead small">
+  <div class="title">{{ ed.title }}</div>
+  <div class="dateline"><span>{{ ed.weekday }}, {{ ed.date_text }}</span>{% if ed.sample %}<span class="sample-inline">Musterausgabe</span>{% elif ed.raw %}<span class="sample-inline">Rohfassung</span>{% endif %}<span>Nr. {{ ed.issue }}</span></div>
+</header>

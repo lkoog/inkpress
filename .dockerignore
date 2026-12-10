@@ -1,0 +1,5 @@
+.venv
+data-dev
+out
+tests
+**/__pycache__

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>{{ ed.title }}</title>
+<meta name="claude:search" content="A personal morning newspaper laid out like a classic broadsheet front page, sized for a 10.3-inch e-ink screen. Readers turn pages, read short summaries with their sources, and rate stories for tomorrow's edition. Black and white, blackletter masthead, market charts and a daily brief.">
+<link rel="stylesheet" href="static/newspaper.css">
+</head>
+<body>
+<div id="viewport">
+<div id="stage" style="width: {{ page_w }}px; height: {{ page_h }}px">
+
+{# ---------- Titelseite ---------- #}
+<section class="page front" id="p-front" data-seq="0">
+  {% include "masthead.html" %}
+
+  {% if ed.breaking %}
+  <div class="breaking">
+    <div class="label">Eilmeldung</div>
+    {% for b in ed.breaking %}
+    <p><span class="time">{{ b.time }}</span> {{ b.text }} <span class="src">— {{ b.source }}</span></p>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="breaking quiet"><div class="label">Eilmeldungen</div><p>Keine Eilmeldungen.</p></div>
+  {% endif %}
+
+  <div class="front-grid">
+    <div class="col-main">
+      {% set s = pages.lead %}
+      <article class="lead">
+        <div class="kicker">{{ s.section }}</div>
+        <h1><a href="#a-{{ s.id }}">{{ s.headline }}</a></h1>
+        {% if s.teaser %}<p class="deck">{{ s.teaser }}</p>{% endif %}
+        <p class="body dropcap">{{ s.summary|truncate_words(55) }} <a class="cont" href="#a-{{ s.id }}">Weiter im Artikel ›</a></p>
+        <p class="sources">Quelle{% if s.sources|length > 1 %}n{% endif %}: {% for src in s.sources %}{{ src.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      </article>
+
+      <div class="brief">
+        <h2 class="box-title">Der Tagesbrief</h2>
+        <ol>
+        {% for b in ed.brief %}
+          <li>{% if b.story %}<a href="#a-{{ b.story }}">{{ b.text }}</a>{% else %}{{ b.text }}{% endif %} <span class="src">{{ b.sources|join(", ") }}</span></li>
+        {% endfor %}
+        </ol>
+      </div>
+    </div>
+
+    <aside class="col-side">
+      <div class="markets">
+        <h2 class="box-title">Märkte</h2>
+        {% if not ed.markets %}<p class="note">Keine Kursdaten.</p>{% endif %}
+        {% for m in ed.markets %}
+        <div class="mkt">
+          <div class="mkt-head"><span class="mkt-name">{{ m.name }}</span><span class="mkt-last">{{ m.last|num }}</span></div>
+          {{ m.series|spark }}
+          <div class="mkt-foot"><span>Tag {{ m.change_day_pct|pct }}</span>{% if m.change_window_pct is defined %}<span>4 Wo. {{ m.change_window_pct|pct }}</span>{% else %}<span>Jahr {{ m.change_ytd_pct|pct }}</span>{% endif %}</div>
+        </div>
+        {% endfor %}
+        <p class="note">{{ ed.markets_note }}</p>
+      </div>
+
+      <div class="index">
+        <h2 class="box-title">In dieser Ausgabe</h2>
+        {% for sec in pages.sections %}
+        <a class="idx" href="#p-{{ sec.slug }}"><span class="idx-sec">{{ sec.name }}</span>
+          <span class="idx-head">{{ sec.stories[0].headline }}</span></a>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+  {% include "footer.html" %}
+</section>
+
+{# ---------- Ressort-Seiten ---------- #}
+{% for sec in pages.sections %}
+<section class="page section" id="p-{{ sec.slug }}" data-seq="{{ loop.index }}">
+  {% include "masthead_small.html" %}
+  <h1 class="section-title">{{ sec.name }}</h1>
+  <div class="columns">
+  {% for s in sec.stories %}
+    <article class="story" lang="{{ s.lang }}">
+      {% if s.topic and sec.name == "Querbeet" %}<div class="topic">{{ s.topic }}</div>{% endif %}
+      <h2><a href="#a-{{ s.id }}">{{ s.headline }}</a></h2>
+      {% if s.teaser %}<p class="deck">{{ s.teaser }}</p>{% endif %}
+      <p class="body">{{ s.summary }}</p>
+      {% if s.why %}<p class="why"><b>Warum wichtig:</b> {{ s.why }}</p>{% endif %}
+      <p class="sources">{% for src in s.sources %}{{ src.name }}{% if not loop.last %} · {% endif %}{% endfor %}{% if s.paywall %} · <i>Anriss, Volltext im Abo</i>{% endif %} · {{ s.minutes }} Min.</p>
+      {% if s.notes %}<p class="notes">Prüfhinweis: {{ s.notes|join("; ") }}</p>{% endif %}
+      {% include "feedback.html" %}
+    </article>
+  {% endfor %}
+  </div>
+  {% include "footer.html" %}
+</section>
+{% endfor %}
+
+{# ---------- Artikel ---------- #}
+{% for s in ed.stories %}
+<section class="page article" id="a-{{ s.id }}" data-back="p-{{ s.section|slug }}">
+  {% include "masthead_small.html" %}
+  <a class="back" href="#p-{{ s.section|slug }}">‹ {{ s.section }}</a>
+  <article lang="{{ s.lang }}">
+    <h1>{{ s.headline }}</h1>
+    {% if s.teaser %}<p class="deck">{{ s.teaser }}</p>{% endif %}
+    <p class="body dropcap">{{ s.summary }}</p>
+    {% if s.why %}<p class="why"><b>Warum wichtig:</b> {{ s.why }}</p>{% endif %}
+    <div class="source-box">
+      <div class="label">Quelle{% if s.sources|length > 1 %}n{% endif %}</div>
+      {% for src in s.sources %}
+      <p><a href="{{ src.url }}" target="_blank" rel="noopener noreferrer">{{ src.name }} ↗</a></p>
+      {% endfor %}
+      {% if s.paywall %}<p><i>Zusammenfassung nur aus dem frei lesbaren Anriss.</i></p>{% endif %}
+      {% if s.notes %}<p class="notes">Prüfhinweis: {{ s.notes|join("; ") }}</p>{% endif %}
+      <p class="small">{% if ed.raw %}Anriss aus dem Feed der Quelle, noch nicht von Claude bearbeitet.{% else %}Zusammengefasst von Claude, nur aus dem Text der Quelle.{% endif %} Lesezeit {{ s.minutes }} Min.</p>
+    </div>
+    {% include "feedback.html" %}
+  </article>
+  {% include "footer.html" %}
+</section>
+{% endfor %}
+
+{# ---------- Redaktion ---------- #}
+<section class="page redaktion" id="p-redaktion">
+  {% include "masthead_small.html" %}
+  <h1 class="section-title">Redaktion</h1>
+  <div class="red-grid">
+    <div class="red-col">
+      <h2 class="box-title">Profil</h2>
+      <div class="profile">{{ profile_html }}</div>
+    </div>
+    <div class="red-col">
+      <h2 class="box-title">Änderungsprotokoll</h2>
+      {% for c in ed.changelog %}
+      <div class="change">
+        <div class="change-head">{{ c.date }} · {{ c.section }} · {{ {"add": "neu", "change": "geändert", "remove": "entfernt"}[c.op] }}</div>
+        {% if c.old %}<div class="old">− {{ c.old }}</div>{% endif %}
+        <div class="new">+ {{ c.new }}</div>
+        <div class="reason">Grund: {{ c.reason }}</div>
+        <button class="btn undo" disabled title="kommt in Schritt 4">Rückgängig</button>
+      </div>
+      {% endfor %}
+      <h2 class="box-title">Dein Feedback</h2>
+      <ul id="feedback-list" class="fb-list"><li class="muted">Noch kein Feedback.</li></ul>
+      {% if topics %}
+      <h2 class="box-title">Querbeet-Themen</h2>
+      <p class="small">▲ zählt +1, ▼ −1 (nur die letzte Stimme pro Artikel). Ab +3 in 30 Tagen bekommt ein Thema eine eigene Rubrik, ab −3 seit dem Aufstieg geht es zurück nach Querbeet.</p>
+      <table class="costs">
+        <tr><th>Thema</th><th>Punkte</th><th>Status</th></tr>
+        {% for t in topics.rows %}
+        <tr><td>{{ t.topic }}</td><td>{{ "%+d"|format(t.score) }}</td><td>{{ t.status }}</td></tr>
+        {% endfor %}
+      </table>
+      {% if topics.moves %}
+      <ul class="fb-list">{% for m in topics.moves %}<li>{{ m.date }} · {{ m.topic }} → {{ m.move }} ({{ "%+d"|format(m.score) }})</li>{% endfor %}</ul>
+      {% endif %}
+      {% endif %}
+      <h2 class="box-title">Läufe</h2>
+      {% if can_run %}
+      <p><button class="btn primary" id="run-now">Jetzt Ausgabe erstellen</button>
+        <span class="small" id="run-state">holt die Feeds und lässt Claude auswählen (ca. 2–5 Min., ca. 0,60 $; der Morgenlauf um 5 Uhr kostet die Hälfte)</span></p>
+      {% endif %}
+      {% if runs %}
+      <ul class="fb-list">
+        {% for r in runs %}
+        <li>{{ r.date }} · {{ "ok" if r.ok else "fehlgeschlagen" }} · {{ "%.2f"|format(r.cost_usd or 0) }} $ · {{ r.model or "" }} {{ r.mode or "" }}{% if r.error %} · <i>{{ r.error }}</i>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% if costs %}
+      <h2 class="box-title">Kosten letzter Lauf</h2>
+      <table class="costs">
+        <tr><th></th><th>Aufrufe</th><th>Tokens rein</th><th>Tokens raus</th><th>$</th></tr>
+        {% for c in costs %}
+        <tr{% if c.name == "Summe" %} class="sum"{% endif %}><td>{{ c.name }}</td><td>{{ c.n }}</td><td>{{ "{:,}".format(c["in"]).replace(",", ".") }}</td><td>{{ "{:,}".format(c.out).replace(",", ".") }}</td><td>{{ "%.3f"|format(c.usd) }}</td></tr>
+        {% endfor %}
+      </table>
+      <p class="small">Diesen Monat: {{ "%.2f"|format(month_usd) }} $. „Tokens raus“ enthält Claudes Nachdenken und kostet bei Opus 5× so viel wie „rein“.</p>
+      {% endif %}
+      {% else %}
+      <p class="small">Noch keine Läufe mit Claude.</p>
+      {% endif %}
+    </div>
+  </div>
+  {% include "footer.html" %}
+</section>
+
+</div>
+</div>
+
+<div id="note-dialog" hidden>
+  <div class="note-box">
+    <div class="label">Notiz zum Artikel</div>
+    <textarea id="note-text" rows="4" placeholder="z. B. mehr Hintergrund zu solchen Themen"></textarea>
+    <div class="note-actions"><button class="btn" id="note-cancel">Abbrechen</button><button class="btn primary" id="note-save">Speichern</button></div>
+  </div>
+</div>
+
+<script>window.INKPRESS = {static: {{ "true" if static else "false" }}, edition: "{{ ed.date }}"};</script>
+<script src="static/app.js"></script>
+</body>
+</html>

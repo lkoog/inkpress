@@ -1,0 +1,512 @@
+{
+ "title": "Der Morgenkurier",
+ "sample": true,
+ "date": "2026-12-10",
+ "weekday": "Donnerstag",
+ "date_text": "10. Dezember 2026",
+ "issue": 1,
+ "reading_minutes": 10,
+ "breaking": [
+  {
+   "time": "04:12",
+   "text": "Beispiel-Eilmeldung: Hier steht eine aktuelle Eilmeldung der tagesschau, sobald es eine gibt.",
+   "source": "tagesschau (Beispiel)"
+  }
+ ],
+ "markets": [
+  {
+   "name": "DAX",
+   "unit": "via ETF",
+   "last": 121.81,
+   "change_day_pct": 0.42,
+   "change_ytd_pct": 23.8,
+   "series": [
+    98.4,
+    100.87,
+    103.7,
+    104.02,
+    102.79,
+    100.97,
+    101.22,
+    99.55,
+    97.17,
+    97.7,
+    98.12,
+    99.28,
+    97.84,
+    98.03,
+    98.11,
+    95.64,
+    96.75,
+    97.49,
+    101.87,
+    102.44,
+    102.37,
+    104.84,
+    105.41,
+    107.34,
+    106.84,
+    107.47,
+    109.65,
+    111.24,
+    111.71,
+    109.75,
+    110.84,
+    111.21,
+    112.86,
+    113.52,
+    115.96,
+    116.08,
+    116.72,
+    118.35,
+    116.26,
+    115.64,
+    114.82,
+    119.14,
+    119.17,
+    120.8,
+    122.38,
+    121.99,
+    118.82,
+    121.11,
+    120.46,
+    122.25,
+    119.61,
+    118.9,
+    121.81
+   ]
+  },
+  {
+   "name": "STOXX Europe 600",
+   "unit": "Index",
+   "last": 410.37,
+   "change_day_pct": -0.31,
+   "change_ytd_pct": -24.0,
+   "series": [
+    540,
+    562.19,
+    556.61,
+    561.1,
+    563.25,
+    572.01,
+    559.14,
+    555.95,
+    549.6,
+    540.3,
+    533.27,
+    529.35,
+    527.48,
+    520.06,
+    524.49,
+    520.31,
+    492.73,
+    503.37,
+    500.69,
+    495.04,
+    497.96,
+    500.58,
+    501.7,
+    495.09,
+    497.37,
+    485.04,
+    497.59,
+    487.56,
+    486.5,
+    487.32,
+    489.78,
+    488.39,
+    493.06,
+    463.26,
+    462.04,
+    460.39,
+    456.59,
+    468.08,
+    459.9,
+    458.86,
+    442.57,
+    444.24,
+    431.55,
+    419.59,
+    436.12,
+    440.98,
+    440.52,
+    441.41,
+    430.11,
+    421.97,
+    424.65,
+    408.83,
+    410.37
+   ]
+  },
+  {
+   "name": "S&P 500",
+   "unit": "via ETF",
+   "last": 25.05,
+   "change_day_pct": 0.18,
+   "change_ytd_pct": -26.8,
+   "series": [
+    34.2,
+    34.3,
+    35.28,
+    34.59,
+    35.38,
+    35.21,
+    35.04,
+    36.54,
+    36.7,
+    36.7,
+    37.33,
+    38.29,
+    38.3,
+    38.83,
+    38.04,
+    37.77,
+    37.44,
+    36.38,
+    35.21,
+    33.98,
+    33.83,
+    33.74,
+    33.53,
+    33.62,
+    32.66,
+    32.64,
+    32.84,
+    33.41,
+    32.82,
+    32.57,
+    31.15,
+    30.84,
+    29.38,
+    28.49,
+    29.21,
+    27.82,
+    28.33,
+    28.57,
+    28.4,
+    28.71,
+    29.07,
+    29.77,
+    29.65,
+    29.29,
+    28.93,
+    28.33,
+    28.33,
+    27.86,
+    28.55,
+    27.4,
+    26.77,
+    26.23,
+    25.05
+   ]
+  },
+  {
+   "name": "Gold",
+   "unit": "EUR je Unze",
+   "last": 2867.82,
+   "change_day_pct": 0.65,
+   "change_ytd_pct": 24.1,
+   "series": [
+    2310,
+    2321.66,
+    2353.07,
+    2341.33,
+    2367.75,
+    2421.63,
+    2451.79,
+    2538.76,
+    2504.56,
+    2518.54,
+    2493.67,
+    2465.14,
+    2466.5,
+    2487.85,
+    2519.23,
+    2555.49,
+    2680.46,
+    2738.05,
+    2662.31,
+    2684.46,
+    2662.36,
+    2646.17,
+    2726.49,
+    2725.87,
+    2631.02,
+    2658.5,
+    2654.25,
+    2603.13,
+    2566.19,
+    2544.96,
+    2554.53,
+    2543.54,
+    2557.94,
+    2662.7,
+    2631.35,
+    2599.99,
+    2598.03,
+    2665.95,
+    2639.57,
+    2726.46,
+    2666.66,
+    2622.89,
+    2631.13,
+    2596.83,
+    2575.7,
+    2609.84,
+    2658.68,
+    2675.99,
+    2672.61,
+    2755.76,
+    2789.62,
+    2788.3,
+    2867.82
+   ]
+  }
+ ],
+ "markets_note": "Beispielwerte · Schlusskurse Vortag · 1 Jahr",
+ "brief": [
+  {
+   "text": "Bund und Länder wollen Genehmigungen für Brücken, Leitungen und Windparks halbieren.",
+   "story": "pol-1",
+   "sources": [
+    "tagesschau (Beispiel)"
+   ]
+  },
+  {
+   "text": "Die EZB lässt den Leitzins unverändert und legt sich für die nächsten Sitzungen nicht fest.",
+   "story": "wf-2",
+   "sources": [
+    "Handelsblatt (Beispiel)"
+   ]
+  },
+  {
+   "text": "Maschinenbauer melden erstmals seit zwei Jahren ein Auftragsplus, getragen von Asien.",
+   "story": "wf-1",
+   "sources": [
+    "WirtschaftsWoche (Beispiel)"
+   ]
+  },
+  {
+   "text": "Die EU-Kommission will die Kapitalmarktaufsicht in Brüssel bündeln.",
+   "story": "pol-2",
+   "sources": [
+    "Handelsblatt (Beispiel)"
+   ]
+  },
+  {
+   "text": "Ein Stahlwerk fährt seine Direktreduktion seit drei Monaten nur mit Wasserstoff.",
+   "story": "eng-1",
+   "sources": [
+    "VDI nachrichten (Beispiel)"
+   ]
+  },
+  {
+   "text": "Chip packaging, not transistor size, is now the AI hardware bottleneck.",
+   "story": "tech-2",
+   "sources": [
+    "Ars Technica (sample)"
+   ]
+  }
+ ],
+ "sections": [
+  "Politik",
+  "Wirtschaft & Finanzen",
+  "Tech",
+  "Wissen & Technik",
+  "Lokal"
+ ],
+ "stories": [
+  {
+   "id": "pol-1",
+   "section": "Politik",
+   "lead": true,
+   "lang": "de",
+   "headline": "Bund und Länder einigen sich auf Fahrplan für schnellere Genehmigungen",
+   "teaser": "Planungsverfahren für Brücken, Leitungen und Windparks sollen künftig in der Hälfte der Zeit abgeschlossen sein.",
+   "summary": "Bund und Länder haben sich nach einer langen Nachtsitzung auf einen gemeinsamen Fahrplan für schnellere Genehmigungsverfahren verständigt. Kern des Pakets sind feste Fristen für Behörden, digitale Antragsverfahren und eine Stichtagsregelung, nach der während eines laufenden Verfahrens keine neuen Vorgaben mehr nachgeschoben werden dürfen. Brücken, Stromleitungen und Windparks sollen so in etwa der Hälfte der bisherigen Zeit genehmigt werden. Die Länder verlangen im Gegenzug zusätzliches Personal für ihre Behörden; über die Finanzierung soll im Frühjahr gesprochen werden. Wirtschaftsverbände begrüßten die Einigung, mahnten aber eine rasche Umsetzung an.",
+   "why": "Lange Genehmigungen gelten als größte Bremse für Infrastruktur und Energiewende.",
+   "minutes": 2,
+   "sources": [
+    {
+     "name": "tagesschau (Beispiel)",
+     "url": "https://example.org/beispiel"
+    },
+    {
+     "name": "FAZ (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false
+  },
+  {
+   "id": "pol-2",
+   "section": "Politik",
+   "lang": "de",
+   "headline": "EU-Kommission legt Entwurf für gemeinsamen Kapitalmarkt vor",
+   "teaser": "Brüssel will Aufsicht bündeln und Ersparnisse stärker in europäische Unternehmen lenken.",
+   "summary": "Die EU-Kommission hat einen Entwurf vorgelegt, mit dem die Aufsicht über große Börsen und Clearinghäuser stärker auf europäischer Ebene gebündelt werden soll. Ziel ist, dass mehr private Ersparnisse in europäische Unternehmen fließen, statt in die USA abzuwandern. Mehrere kleinere Mitgliedstaaten äußerten Bedenken, weil sie Kompetenzen an Brüssel abgeben müssten. Der Entwurf geht nun an Parlament und Rat.",
+   "why": "Ein tieferer Kapitalmarkt würde Wachstumsfinanzierung für europäische Firmen erleichtern.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "Handelsblatt (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": true,
+   "lead": false
+  },
+  {
+   "id": "wf-1",
+   "section": "Wirtschaft & Finanzen",
+   "lang": "de",
+   "headline": "Maschinenbauer melden erstmals seit zwei Jahren mehr Aufträge",
+   "teaser": "Vor allem Kunden aus Asien bestellen wieder, das Inlandsgeschäft bleibt schwach.",
+   "summary": "Die deutschen Maschinen- und Anlagenbauer verzeichnen erstmals seit zwei Jahren wieder ein Auftragsplus im Vergleich zum Vorjahresmonat. Getragen wird die Erholung vor allem von Bestellungen aus Asien, während das Inlandsgeschäft schwach bleibt. Der Branchenverband warnt davor, die Zahlen überzubewerten: Ein einzelner Monat sei noch keine Trendwende, und hohe Energie- und Lohnkosten belasteten weiterhin die Wettbewerbsfähigkeit.",
+   "why": "Der Maschinenbau ist ein Frühindikator für die Industriekonjunktur.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "WirtschaftsWoche (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": true,
+   "lead": false
+  },
+  {
+   "id": "wf-2",
+   "section": "Wirtschaft & Finanzen",
+   "lang": "de",
+   "headline": "EZB lässt Leitzins unverändert",
+   "teaser": "Die Notenbank sieht die Inflation nahe am Ziel und hält sich alle Optionen offen.",
+   "summary": "Die Europäische Zentralbank hat ihren Leitzins wie erwartet unverändert gelassen. Die Inflation im Euroraum liege nahe am Zielwert von zwei Prozent, die Wirtschaft wachse aber nur langsam, hieß es zur Begründung. Für die kommenden Sitzungen legte sich die Notenbank ausdrücklich nicht fest. An den Märkten wurde die Entscheidung mit wenig Bewegung aufgenommen.",
+   "why": "Der Zins bestimmt Kreditkosten, Sparzinsen und die Bewertung an den Börsen.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "Handelsblatt (Beispiel)",
+     "url": "https://example.org/beispiel"
+    },
+    {
+     "name": "tagesschau (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false,
+   "lead": false
+  },
+  {
+   "id": "tech-1",
+   "section": "Tech",
+   "lang": "de",
+   "headline": "Warum der KI-Preiskampf die Margen der Cloud-Anbieter drückt",
+   "teaser": "Die Preise pro Token fallen schneller als die Kosten. Wer verdient am Ende?",
+   "summary": "Die Preise für die Nutzung großer KI-Modelle fallen seit Monaten schneller als die Kosten der Anbieter. Der Beispielartikel fragt, ob am Ende die Modellanbieter, die Cloud-Plattformen oder die Anwendungen den Großteil der Wertschöpfung behalten. Außerdem geht es um die Quartalszahlen großer Chiphersteller.",
+   "why": "Zeigt, wie sich die Wertschöpfung in der KI-Branche verschiebt.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "heise (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false,
+   "lead": false
+  },
+  {
+   "id": "tech-2",
+   "section": "Tech",
+   "lang": "en",
+   "headline": "Chipmakers race to package more memory next to AI processors",
+   "teaser": "Advanced packaging, not transistor size, has become the bottleneck for AI hardware.",
+   "summary": "Chipmakers are investing heavily in advanced packaging, the step where memory stacks and processor dies are placed side by side on one substrate. According to the article, demand for AI accelerators has made packaging capacity, rather than the size of transistors, the main bottleneck. Several manufacturers announced new plants, but analysts quoted in the piece expect tight supply to last at least another year.",
+   "why": "Explains where the real constraint in the AI hardware boom sits.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "Ars Technica (sample)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false,
+   "lead": false
+  },
+  {
+   "id": "eng-1",
+   "section": "Wissen & Technik",
+   "lang": "de",
+   "headline": "Stahlwerk testet Wasserstoff im Dauerbetrieb",
+   "teaser": "Erste Direktreduktionsanlage läuft seit drei Monaten ohne Erdgas-Zufeuerung.",
+   "summary": "Ein deutsches Stahlwerk betreibt seine Pilotanlage zur Direktreduktion von Eisenerz seit drei Monaten ausschließlich mit Wasserstoff. Laut Betreiber ist die Qualität des erzeugten Eisenschwamms vergleichbar mit der aus erdgasbetriebenen Anlagen. Offen bleibt die Wirtschaftlichkeit: Der Wasserstoff ist nach Angaben des Unternehmens derzeit noch deutlich teurer als Erdgas. Die Großanlage soll in zwei Jahren in Betrieb gehen.",
+   "why": "Grüner Stahl ist einer der größten Hebel für die CO2-Bilanz der Industrie.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "VDI nachrichten (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false,
+   "lead": false
+  },
+  {
+   "id": "eng-2",
+   "section": "Wissen & Technik",
+   "lang": "en",
+   "headline": "Why heat pumps struggle in old apartment blocks",
+   "teaser": "Radiator size and supply temperature matter more than the heat pump itself.",
+   "summary": "The article explains that heat pumps in older apartment blocks are limited less by the heat pump than by the existing radiators. Small radiators need a high supply temperature, which lowers the heat pump's efficiency. Engineers quoted in the piece recommend measuring the actual heat demand per room first and replacing only the radiators that are too small, instead of oversizing the whole system.",
+   "why": "A clear engineering view on a debate usually held in political terms.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "IEEE Spectrum (sample)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false,
+   "lead": false
+  },
+  {
+   "id": "lok-1",
+   "section": "Lokal",
+   "lang": "de",
+   "headline": "Musterstadt: Stadtrat beschließt neuen Radweg zum Bahnhof",
+   "teaser": "Die Lücke im Radnetz soll bis übernächstes Jahr geschlossen werden.",
+   "summary": "Der Stadtrat von Musterstadt hat den Bau eines durchgehenden Radwegs zum Bahnhof beschlossen. Nach Angaben der Verwaltung ist der Förderantrag gestellt; wenn die Mittel kommen, könnte der Bau im übernächsten Jahr beginnen. Dies ist ein erfundenes Beispiel für das Lokal-Ressort.",
+   "why": "Beispiel für eine Lokalmeldung aus deiner eigenen Quelle.",
+   "minutes": 1,
+   "sources": [
+    {
+     "name": "Lokalzeitung (Beispiel)",
+     "url": "https://example.org/beispiel"
+    }
+   ],
+   "paywall": false,
+   "lead": false
+  }
+ ],
+ "changelog": [
+  {
+   "date": "2026-12-10",
+   "op": "change",
+   "section": "Interessen",
+   "old": "Politik: Germany, EU, big global events — medium",
+   "new": "Politik: Germany, EU, big global events — medium; EU economic policy — high",
+   "reason": "3× 👍 auf EU-Kapitalmarkt- und Wirtschaftspolitik-Artikel",
+   "feedback": 3
+  },
+  {
+   "date": "2026-12-09",
+   "op": "add",
+   "section": "Interessen",
+   "old": "",
+   "new": "Crypto — low",
+   "reason": "2× 👎 und 1× „weniger davon“ bei Krypto-Meldungen",
+   "feedback": 3
+  }
+ ],
+ "place": "Musterstadt",
+ "reader": ""
+}

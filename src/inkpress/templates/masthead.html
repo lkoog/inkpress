@@ -1,0 +1,13 @@
+<header class="masthead">
+  <div class="ears">
+    <div class="ear">„Alle Nachrichten,<br>die für einen Leser zählen.“</div>
+    {% if ed.sample %}<div class="sample">Musterausgabe · Beispieltexte, keine echten Nachrichten</div>{% elif ed.raw %}<div class="sample">Rohfassung · Schlagzeilen und Anrisse, noch ohne Redaktion</div>{% else %}<div class="sample"></div>{% endif %}
+    <div class="ear right">Morgenausgabe<br>{{ ed.reading_minutes }} Minuten Lesezeit</div>
+  </div>
+  <div class="title">{{ ed.title }}</div>
+  <div class="dateline">
+    <span>Nr. {{ ed.issue }}</span>
+    <span>{% if ed.place %}{{ ed.place }}, {% endif %}{{ ed.weekday }}, {{ ed.date_text }}</span>
+    <span>{% if ed.reader %}Für {{ ed.reader }}{% endif %}</span>
+  </div>
+</header>

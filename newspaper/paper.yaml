@@ -1,0 +1,4 @@
+# Your paper's identity, printed in the masthead. No secrets in here.
+title: "Der Morgenkurier"
+place: Musterstadt     # dateline: "<place>, Mittwoch, 10. Dezember 2026" (empty = left out)
+reader: ""            # dateline: "Für <reader>" (empty = left out)
